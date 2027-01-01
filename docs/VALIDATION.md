@@ -1,5 +1,22 @@
 # Validation and compatibility
 
+## 0.6.1 release acceptance
+
+On January 1, 2027, the signed [0.6.1 pair](https://github.com/JonathanGrocott/ignition-mcp/releases/tag/v0.6.1) ran on an isolated Ignition 8.3.9 Gateway. Both modules were active after restart. The public downloads matched the tested packages byte for byte. All eleven payload signatures verified against the release certificate.
+
+| Module | SHA-256 |
+| --- | --- |
+| Gateway | `630da0892deb411d811d4192a92c9b42052892ece5f39b4e36315996cafe7ee3` |
+| Designer Assistant | `a780e5dfff8dbc7679606f994e11c8a97ee1213cff4f56513ebb05a40078bd4a` |
+
+An automated UI test exercised the live Designer dock on macOS (Apple silicon) with Codex CLI and a disposable project.
+
+- The default connection check passed. Designer and the Gateway returned matching source for an existing Project Library script.
+- The proposed script was absent from the saved project until approval. After approval, the Gateway recorded one committed write. A fresh chat read back the expected source from Designer with no unsaved changes.
+- Dismissing a second proposal left the saved script checksum unchanged.
+
+This test checked source readback without executing the scripts. Windows CLI discovery passed in CI. Interactive Windows Designer testing and other model providers remain unverified for this release.
+
 ## 0.5.0 release acceptance
 
 The signed 0.5.0 module ran on an isolated Ignition 8.3.9 Gateway. Its package SHA-256 was `7849f5cea263254e69176b197b532648d22c78e66989f1059e879a014705fb84`. All six package payload signatures verified with SHA-256 and RSA. The build passed 99 Java tests and 9 Gateway UI-state tests.
