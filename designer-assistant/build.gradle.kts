@@ -19,7 +19,7 @@ dependencies {
         compileOnly("com.inductiveautomation.ignitionsdk:designer-api:$designerSdkVersion")
         compileOnly("com.inductiveautomation.ignitionsdk:ignition-common:$designerSdkVersion")
     }
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.18.1")
+    implementation("com.fasterxml.jackson.core:jackson-databind:${rootProject.extra["jacksonVersion"]}")
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.11.4")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.11.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
@@ -34,7 +34,11 @@ tasks.processResources {
     }
 }
 
-val descriptorValues = mapOf("version" to version.toString(), "minIgnition" to minIgnitionVersion)
+val descriptorValues = mapOf(
+    "version" to version.toString(),
+    "minIgnition" to minIgnitionVersion,
+    "jacksonVersion" to rootProject.extra["jacksonVersion"].toString()
+)
 val moduleDescriptor by tasks.registering(Copy::class) {
     inputs.properties(descriptorValues)
     from("module.xml")

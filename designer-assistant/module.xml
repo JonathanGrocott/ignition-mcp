@@ -10,8 +10,8 @@
     <freeModule>true</freeModule>
     <hook scope="D">com.jg.ignition.assistant.DesignerAssistantHook</hook>
     <jar scope="D">designer-assistant-${version}.jar</jar>
-    <jar scope="D">jackson-annotations-2.18.1.jar</jar>
-    <jar scope="D">jackson-core-2.18.1.jar</jar>
-    <jar scope="D">jackson-databind-2.18.1.jar</jar>
+    <jar scope="D">jackson-annotations-${jacksonVersion}.jar</jar>
+    <jar scope="D">jackson-core-${jacksonVersion}.jar</jar>
+    <jar scope="D">jackson-databind-${jacksonVersion}.jar</jar>
   </module>
 </modules>

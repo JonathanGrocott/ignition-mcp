@@ -1,5 +1,17 @@
+// Keep the module plugin's build-only dependencies separate from the Ignition SDK.
+buildscript {
+    dependencies {
+        constraints {
+            add("classpath", "com.google.guava:guava:33.8.0-jre")
+            add("classpath", "commons-io:commons-io:2.18.0")
+            add("classpath", "com.squareup.okio:okio:1.17.6")
+            add("classpath", "org.apache.commons:commons-lang3:3.18.0")
+        }
+    }
+}
+
 plugins {
-    id("io.ia.sdk.modl") version("0.1.1")
+    id("io.ia.sdk.modl") version "0.5.0"
 }
 
 // Oldest supported Ignition 8.3 patch. Both modules declare it as their minimum and compile
@@ -9,6 +21,7 @@ val minIgnitionVersion by extra("8.3.9")
 val sdkVersion by extra(providers.gradleProperty("ignitionSdkVersion").getOrElse(minIgnitionVersion))
 // One version for both modules. They are released, installed and checked as a pair.
 val moduleVersion = "0.6.0"
+val jacksonVersion by extra("2.18.13")
 
 group = "com.jg.ignition"
 version = moduleVersion
@@ -91,3 +104,26 @@ val verifyModulePackage by tasks.registering {
 }
 
 tasks.named("checksumModl") { dependsOn(verifyModulePackage) }
+
+// Verify the resolved JARs and the descriptor that Ignition actually reads.
+tasks.register("verifyJacksonArchives") {
+    dependsOn(":zipModule", ":designer-assistant:zipModule")
+    val archives = listOf(
+        layout.buildDirectory.file("ignition-mcp.unsigned.modl"),
+        project(":designer-assistant").layout.buildDirectory.file("ignition-designer-assistant.unsigned.modl")
+    )
+    val expected = listOf("annotations", "core", "databind").map { "jackson-$it-$jacksonVersion.jar" }
+    inputs.files(archives)
+    inputs.property("jacksonJars", expected)
+    doLast {
+        archives.forEach { archive ->
+            java.util.zip.ZipFile(archive.get().asFile).use { module ->
+                val jars = module.entries().asSequence().map { it.name }
+                    .filter { it.startsWith("jackson-") && it.endsWith(".jar") }.sorted().toList()
+                check(jars == expected) { "${module.name} has unexpected Jackson dependencies: $jars" }
+                val xml = module.getInputStream(module.getEntry("module.xml")).bufferedReader().use { it.readText() }
+                check(jars.all { xml.contains(">$it</jar>") }) { "${module.name} has a stale Jackson descriptor" }
+            }
+        }
+    }
+}
