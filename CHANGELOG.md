@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1 (2027-01-01)
+
+- Both Ignition MCP and Designer Assistant now bundle Jackson 2.18.13. The build checks the packaged JARs and module descriptors for matching versions.
+- Both modules require Ignition 8.3.9 or a later 8.3.x release. Check your Gateway and Designer versions before upgrading from 0.5.x.
+- [Download 0.6.1 and its checksums](https://github.com/JonathanGrocott/ignition-mcp/releases/tag/v0.6.1). The Gateway module works independently. For chat in Designer, install both 0.6.1 modules and reopen Designer.
+
 ## 0.6.0 (2026-11-22)
 
 - Both modules require Ignition 8.3.9 and support later 8.3.x releases, including 8.3.10. The Gateway module previously compiled against SDK 8.3.3 and declared 8.3.0 as its minimum.
