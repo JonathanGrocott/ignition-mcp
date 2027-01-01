@@ -7,15 +7,13 @@ Ignition MCP connects AI clients to an Ignition 8.3 Gateway. The optional Design
 | **Ignition MCP** (`ignition-mcp.modl`) | Connecting an external MCP client to the Gateway using a scoped Ignition API key. [Gateway setup](docs/USER_GUIDE.md) |
 | **Designer Assistant** (`ignition-designer-assistant.modl`) | Asking about the open project and reviewing or applying changes from a dock in Designer. Uses your Designer login for Gateway tools and a model provider configured on your workstation. Install both modules for this setup. [Designer setup](docs/DESIGNER_ASSISTANT.md) |
 
-Find signed modules and checksums on [GitHub Releases](https://github.com/JonathanGrocott/ignition-mcp/releases). The [stable v0.5.0 release](https://github.com/JonathanGrocott/ignition-mcp/releases/tag/v0.5.0) contains the Gateway module. Follow its [versioned user guide](https://github.com/JonathanGrocott/ignition-mcp/blob/v0.5.0/docs/USER_GUIDE.md) for setup.
-
-This branch documents development of the 0.6.0 Gateway and Designer Assistant pair. See the [Designer install guide](docs/DESIGNER_ASSISTANT.md#download-and-install) for version requirements and check the published release notes before selecting a pair.
+[Download Ignition MCP 0.6.1 and its checksums](https://github.com/JonathanGrocott/ignition-mcp/releases/tag/v0.6.1). Both modules require **Ignition 8.3.9 or a later 8.3.x release**. For external MCP clients, install only the Gateway module. For chat in Designer, install both 0.6.1 modules from the same release. See the [Designer install guide](docs/DESIGNER_ASSISTANT.md#download-and-install).
 
 ![Ignition MCP Overview in the Gateway](docs/images/gateway/overview.jpg)
 
 ## What it can do
 
-Ignition MCP **0.5.0** exposes **43 tools**:
+Ignition MCP **0.6.1** exposes **43 tools**.
 
 - Browse/read tags, inspect definitions and UDTs, search OPC mappings and collect bounded snapshots.
 - Inspect Perspective views, stored bindings/events, project resources and literal source references.
@@ -57,7 +55,7 @@ The default endpoint is `http://localhost:8088/data/ignition-mcp/mcp`; use your 
 
 ## Build from source
 
-The Designer resource write features described here require **0.5.0**.
+The Designer resource write features described here require **0.5.0 or later**.
 
 End users installing a built module do not need the build toolchain. Developers need Java 17 and access to the Ignition Maven repositories:
 

@@ -1,4 +1,4 @@
-# Designer Assistant 0.6.0
+# Designer Assistant 0.6.1
 
 Designer Assistant adds a chat dock to **Ignition Designer 8.3.9 or later 8.3.x**. Open a project and ask about its Perspective views, scripts, Named Queries, tags, UDTs, or other resources. You can also ask for changes and review them before applying them.
 
@@ -10,10 +10,10 @@ Designer Assistant is optional and needs Ignition MCP of the same version. Use t
 
 | File | Version | Scope |
 | --- | --- | --- |
-| `ignition-mcp.modl` | **0.6.0** | Gateway tools and access configuration |
-| `ignition-designer-assistant.modl` | **0.6.0** | Designer chat dock and local model connections |
+| `ignition-mcp.modl` | **0.6.1** | Gateway tools and access configuration |
+| `ignition-designer-assistant.modl` | **0.6.1** | Designer chat dock and local model connections |
 
-This guide covers the 0.6.0 development pair. Check [published releases](https://github.com/JonathanGrocott/ignition-mcp/releases) for availability. For a published pair, download both modules and their checksums from the same release and follow that version’s installation instructions.
+[Download both modules and their checksums from the 0.6.1 release](https://github.com/JonathanGrocott/ignition-mcp/releases/tag/v0.6.1). Use the same version on both sides so Designer can verify the pairing.
 
 Check each module against its accompanying `.sha256` file. From the folder containing a module and its checksum file, run `sha256sum -c ignition-mcp.modl.sha256` on Linux or `shasum -a 256 -c ignition-mcp.modl.sha256` on macOS. Repeat for `ignition-designer-assistant.modl.sha256`. In PowerShell, run `Get-FileHash -Algorithm SHA256 .\ignition-mcp.modl`, then repeat for the Designer module. Compare each hash with the first value in its checksum file.
 
