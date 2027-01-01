@@ -13,7 +13,7 @@ Designer Assistant is optional and needs Ignition MCP of the same version. Use t
 | `ignition-mcp.modl` | **0.6.0** | Gateway tools and access configuration |
 | `ignition-designer-assistant.modl` | **0.6.0** | Designer chat dock and local model connections |
 
-This guide covers the 0.6.0 development pair. Check [published releases](https://github.com/someoneslab/ignition-mcp/releases) for availability. For a published pair, download both modules and their checksums from the same release and follow that version’s installation instructions.
+This guide covers the 0.6.0 development pair. Check [published releases](https://github.com/JonathanGrocott/ignition-mcp/releases) for availability. For a published pair, download both modules and their checksums from the same release and follow that version’s installation instructions.
 
 Check each module against its accompanying `.sha256` file. From the folder containing a module and its checksum file, run `sha256sum -c ignition-mcp.modl.sha256` on Linux or `shasum -a 256 -c ignition-mcp.modl.sha256` on macOS. Repeat for `ignition-designer-assistant.modl.sha256`. In PowerShell, run `Get-FileHash -Algorithm SHA256 .\ignition-mcp.modl`, then repeat for the Designer module. Compare each hash with the first value in its checksum file.
 
